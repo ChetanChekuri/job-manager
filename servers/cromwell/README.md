@@ -16,7 +16,7 @@ Thin shim around [`cromwell`](https://github.com/broadinstitute/cromwell).
     export CROMWELL_URL=http://192.168.0.106:8000/api/workflows/v1
     ```
 - (Optional) Fine-tune the parameters of Gunicorn server.
-    - By default, the shim layer uses **5** [Gunicorn workers](http://docs.gunicorn.org/en/stable/settings.html#worker-class). You can override the default number of workers by:
+    - By default, the shim layer uses **5** [Gunicorn workers](https://gunicorn.org/reference/settings/#worker_class). You can override the default number of workers by:
 
         ```
         export GUNICORN_CMD_ARGS="--workers=$NUMBER_OF_WORKERS"
@@ -26,7 +26,7 @@ Thin shim around [`cromwell`](https://github.com/broadinstitute/cromwell).
         export GUNICORN_CMD_ARGS="--workers=$((2 * $(getconf _NPROCESSORS_ONLN 2>/dev/null || getconf NPROCESSORS_ONLN 2>/dev/null || echo 2) + 1))"
         ```
 
-    - By default, the shim layer uses **sync** [Gunicorn worker type](http://docs.gunicorn.org/en/stable/design.html#sync-workers). Since Job Manager also comes with `gevent` workers, you can override the default worker type by:
+    - By default, the shim layer uses **sync** [Gunicorn worker type](https://gunicorn.org/design/). Since Job Manager also comes with `gevent` workers, you can override the default worker type by:
 
         ```
         export GUNICORN_CMD_ARGS="--worker-class gevent"
